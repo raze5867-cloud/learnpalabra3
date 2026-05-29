@@ -1,0 +1,1013 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Palabra — изучение языков с карточками</title>
+  <link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@400;700;900&family=Golos+Text:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --green-dark: #0d3d2b;
+      --green-mid: #1a6b47;
+      --green-accent: #2eb872;
+      --green-light: #6fdfaa;
+      --green-pale: #d4f5e5;
+      --white: #f8fff9;
+      --text-dark: #0a2318;
+      --text-muted: #4a7a62;
+      --card-bg: #ffffff;
+      --shadow: 0 8px 40px rgba(14, 80, 50, 0.15);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Golos Text', sans-serif;
+      background: var(--white);
+      color: var(--text-dark);
+      overflow-x: hidden;
+    }
+
+    /* ===== HEADER ===== */
+    header {
+      background: var(--green-dark);
+      padding: 0 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      height: 70px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+    }
+    .logo {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 900;
+      color: var(--green-light);
+      letter-spacing: -1px;
+    }
+    .logo span { color: var(--green-accent); }
+    nav a {
+      color: var(--green-pale);
+      text-decoration: none;
+      margin-left: 30px;
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav a:hover { color: var(--green-light); }
+
+    /* ===== HERO ===== */
+    .hero {
+      background: linear-gradient(135deg, var(--green-dark) 0%, var(--green-mid) 60%, #1f8a5a 100%);
+      min-height: 90vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 60px 40px;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      width: 600px; height: 600px;
+      background: radial-gradient(circle, rgba(110,223,170,0.12) 0%, transparent 70%);
+      top: -100px; right: -100px;
+      border-radius: 50%;
+    }
+    .hero::after {
+      content: '';
+      position: absolute;
+      width: 400px; height: 400px;
+      background: radial-gradient(circle, rgba(46,184,114,0.1) 0%, transparent 70%);
+      bottom: -80px; left: -80px;
+      border-radius: 50%;
+    }
+    .hero-content { position: relative; z-index: 2; max-width: 750px; }
+    .hero h1 {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(2.2rem, 5vw, 3.8rem);
+      font-weight: 900;
+      color: #fff;
+      line-height: 1.15;
+      margin-bottom: 20px;
+    }
+    .hero h1 span { color: var(--green-light); }
+    .hero p {
+      font-size: 1.15rem;
+      color: rgba(255,255,255,0.8);
+      max-width: 580px;
+      margin: 0 auto 40px;
+      line-height: 1.7;
+    }
+    .btn {
+      display: inline-block;
+      background: var(--green-accent);
+      color: #fff;
+      padding: 16px 40px;
+      border-radius: 50px;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border: none;
+      cursor: pointer;
+      transition: all 0.25s;
+      font-family: 'Golos Text', sans-serif;
+    }
+    .btn:hover { background: var(--green-light); color: var(--green-dark); transform: translateY(-2px); box-shadow: 0 8px 30px rgba(46,184,114,0.4); }
+    .btn-outline {
+      background: transparent;
+      border: 2px solid var(--green-light);
+      color: var(--green-light);
+      margin-left: 16px;
+    }
+    .btn-outline:hover { background: var(--green-light); color: var(--green-dark); }
+
+    /* ===== SECTIONS ===== */
+    section { padding: 80px 40px; max-width: 1100px; margin: 0 auto; }
+    .section-title {
+      font-family: 'Unbounded', sans-serif;
+      font-size: clamp(1.5rem, 3vw, 2.2rem);
+      font-weight: 700;
+      color: var(--green-dark);
+      margin-bottom: 12px;
+    }
+    .section-sub {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 50px;
+      line-height: 1.6;
+    }
+
+    /* ===== FEATURES ===== */
+    .features-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 24px;
+    }
+    .feature-card {
+      background: var(--card-bg);
+      border: 2px solid var(--green-pale);
+      border-radius: 20px;
+      padding: 32px 28px;
+      transition: all 0.3s;
+    }
+    .feature-card:hover { border-color: var(--green-accent); transform: translateY(-4px); box-shadow: var(--shadow); }
+    .feature-icon { font-size: 2.2rem; margin-bottom: 16px; }
+    .feature-card h3 { font-family: 'Unbounded', sans-serif; font-size: 0.95rem; font-weight: 700; color: var(--green-dark); margin-bottom: 10px; }
+    .feature-card p { color: var(--text-muted); font-size: 0.9rem; line-height: 1.6; }
+
+    /* ===== FLASHCARDS ===== */
+    #cards { background: linear-gradient(to bottom, #f0fdf6, var(--white)); padding: 80px 40px; }
+    #cards .inner { max-width: 1100px; margin: 0 auto; }
+
+    .lang-tabs {
+      display: flex;
+      gap: 12px;
+      margin-bottom: 36px;
+      flex-wrap: wrap;
+    }
+    .lang-tab {
+      padding: 10px 24px;
+      border-radius: 50px;
+      border: 2px solid var(--green-pale);
+      background: #fff;
+      cursor: pointer;
+      font-family: 'Golos Text', sans-serif;
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      transition: all 0.2s;
+    }
+    .lang-tab.active, .lang-tab:hover { background: var(--green-accent); border-color: var(--green-accent); color: #fff; }
+
+    .flashcard-area {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 24px;
+    }
+    .card-counter { color: var(--text-muted); font-size: 0.9rem; }
+    .flashcard-wrapper {
+      perspective: 1200px;
+      width: 380px;
+      height: 240px;
+      cursor: pointer;
+    }
+    .flashcard {
+      width: 100%; height: 100%;
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.55s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+    .flashcard.flipped { transform: rotateY(180deg); }
+    .card-face {
+      position: absolute;
+      width: 100%; height: 100%;
+      backface-visibility: hidden;
+      border-radius: 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 30px;
+      text-align: center;
+    }
+    .card-front {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      color: #fff;
+      box-shadow: 0 12px 50px rgba(13,61,43,0.3);
+    }
+    .card-back {
+      background: #fff;
+      border: 3px solid var(--green-accent);
+      transform: rotateY(180deg);
+      box-shadow: 0 12px 50px rgba(46,184,114,0.2);
+    }
+    .card-word {
+      font-family: 'Unbounded', sans-serif;
+      font-size: 2rem;
+      font-weight: 900;
+      margin-bottom: 8px;
+    }
+    .card-hint { font-size: 0.85rem; opacity: 0.65; }
+    .card-translation { font-family: 'Unbounded', sans-serif; font-size: 1.6rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; }
+    .card-example { font-size: 0.85rem; color: var(--text-muted); font-style: italic; }
+    .card-emoji { font-size: 2.5rem; margin-bottom: 12px; }
+
+    .card-controls { display: flex; gap: 16px; align-items: center; }
+    .card-btn {
+      width: 48px; height: 48px;
+      border-radius: 50%;
+      border: 2px solid var(--green-pale);
+      background: #fff;
+      font-size: 1.3rem;
+      cursor: pointer;
+      transition: all 0.2s;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .card-btn:hover { background: var(--green-accent); border-color: var(--green-accent); }
+    .card-flip-btn {
+      padding: 12px 32px;
+      border-radius: 50px;
+      background: var(--green-accent);
+      color: #fff;
+      border: none;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 0.95rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .card-flip-btn:hover { background: var(--green-dark); }
+    .progress-bar {
+      width: 380px;
+      height: 6px;
+      background: var(--green-pale);
+      border-radius: 10px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(to right, var(--green-accent), var(--green-light));
+      border-radius: 10px;
+      transition: width 0.4s ease;
+    }
+
+    /* ===== TESTIMONIALS ===== */
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .testimonial {
+      background: #fff;
+      border: 2px solid var(--green-pale);
+      border-radius: 20px;
+      padding: 28px;
+      position: relative;
+    }
+    .testimonial::before {
+      content: '"';
+      font-family: 'Unbounded', sans-serif;
+      font-size: 5rem;
+      color: var(--green-pale);
+      position: absolute;
+      top: 10px; right: 20px;
+      line-height: 1;
+    }
+    .testimonial p { color: var(--text-dark); font-size: 0.95rem; line-height: 1.7; margin-bottom: 20px; }
+    .testimonial-author strong { font-weight: 600; color: var(--green-dark); display: block; }
+    .testimonial-author span { font-size: 0.82rem; color: var(--text-muted); }
+    .stars { color: var(--green-accent); font-size: 1rem; margin-bottom: 14px; }
+
+    /* ===== FAQ ===== */
+    .faq-item {
+      border-bottom: 2px solid var(--green-pale);
+      padding: 20px 0;
+    }
+    .faq-q {
+      font-weight: 600;
+      font-size: 1rem;
+      color: var(--green-dark);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .faq-q::after { content: '+'; font-size: 1.4rem; color: var(--green-accent); transition: transform 0.3s; }
+    .faq-item.open .faq-q::after { transform: rotate(45deg); }
+    .faq-a { color: var(--text-muted); font-size: 0.95rem; line-height: 1.7; max-height: 0; overflow: hidden; transition: max-height 0.4s ease, padding 0.3s; }
+    .faq-item.open .faq-a { max-height: 200px; padding-top: 12px; }
+
+    /* ===== REGISTER ===== */
+    .register-section {
+      background: linear-gradient(135deg, var(--green-dark), var(--green-mid));
+      padding: 80px 40px;
+    }
+    .register-section .inner { max-width: 600px; margin: 0 auto; text-align: center; }
+    .register-section .section-title { color: #fff; }
+    .register-section .section-sub { color: rgba(255,255,255,0.75); margin-bottom: 40px; }
+    .form-group { margin-bottom: 16px; }
+    .form-group input, .form-group textarea {
+      width: 100%;
+      padding: 14px 20px;
+      border-radius: 12px;
+      border: 2px solid rgba(255,255,255,0.2);
+      background: rgba(255,255,255,0.1);
+      color: #fff;
+      font-family: 'Golos Text', sans-serif;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border 0.2s;
+    }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255,255,255,0.5); }
+    .form-group input:focus, .form-group textarea:focus { border-color: var(--green-light); }
+    .form-group textarea { height: 100px; resize: none; }
+
+    /* ===== NEWS ===== */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+    .news-card {
+      background: #fff;
+      border: 2px solid var(--green-pale);
+      border-radius: 20px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+    .news-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); border-color: var(--green-accent); }
+    .news-img {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3rem;
+    }
+    .news-img.n1 { background: linear-gradient(135deg, #0d3d2b, #1a6b47); }
+    .news-img.n2 { background: linear-gradient(135deg, #1a4d3a, #2eb872); }
+    .news-img.n3 { background: linear-gradient(135deg, #0f4a35, #6fdfaa22); background-color: #1a6b47; }
+    .news-body { padding: 20px; }
+    .news-body h3 { font-family: 'Unbounded', sans-serif; font-size: 0.85rem; font-weight: 700; color: var(--green-dark); margin-bottom: 8px; line-height: 1.4; }
+    .news-body p { font-size: 0.85rem; color: var(--text-muted); line-height: 1.6; }
+
+    /* ===== FOOTER ===== */
+    footer {
+      background: var(--green-dark);
+      color: rgba(255,255,255,0.6);
+      text-align: center;
+      padding: 40px;
+      font-size: 0.9rem;
+    }
+    footer strong { color: var(--green-light); font-family: 'Unbounded', sans-serif; }
+    footer a { color: var(--green-light); text-decoration: none; margin: 0 10px; }
+    footer .footer-links { margin: 16px 0; }
+
+    /* ===== CREATE CARDS ===== */
+    #create { background: #f0fdf6; padding: 80px 40px; }
+    #create .inner { max-width: 1100px; margin: 0 auto; }
+    .create-layout { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .create-form { background: #fff; border-radius: 24px; padding: 32px; border: 2px solid var(--green-pale); }
+    .create-form h3 { font-family: 'Unbounded', sans-serif; font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 20px; }
+    .create-input {
+      width: 100%; padding: 12px 16px;
+      border: 2px solid var(--green-pale); border-radius: 12px;
+      font-family: 'Golos Text', sans-serif; font-size: 0.95rem;
+      color: var(--text-dark); background: var(--white);
+      outline: none; transition: border 0.2s; margin-bottom: 12px;
+    }
+    .create-input:focus { border-color: var(--green-accent); }
+    .create-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+    .add-btn {
+      width: 100%; padding: 13px; background: var(--green-accent);
+      color: #fff; border: none; border-radius: 12px;
+      font-family: 'Golos Text', sans-serif; font-size: 0.95rem; font-weight: 600;
+      cursor: pointer; transition: all 0.2s; margin-top: 4px;
+    }
+    .add-btn:hover { background: var(--green-dark); }
+    .my-cards-panel { background: #fff; border-radius: 24px; padding: 32px; border: 2px solid var(--green-pale); display: flex; flex-direction: column; }
+    .my-cards-panel h3 { font-family: 'Unbounded', sans-serif; font-size: 1rem; font-weight: 700; color: var(--green-dark); margin-bottom: 20px; }
+    .my-cards-list { flex: 1; overflow-y: auto; max-height: 320px; display: flex; flex-direction: column; gap: 10px; margin-bottom: 16px; }
+    .my-card-item { display: flex; align-items: center; justify-content: space-between; background: var(--green-pale); border-radius: 12px; padding: 12px 16px; animation: slideIn 0.3s ease; }
+    @keyframes slideIn { from { opacity:0; transform: translateY(-8px); } to { opacity:1; transform: none; } }
+    .my-card-words strong { font-size: 0.95rem; color: var(--green-dark); }
+    .my-card-words span { font-size: 0.82rem; color: var(--text-muted); display: block; }
+    .del-btn { background: none; border: none; font-size: 1.1rem; cursor: pointer; color: #c0392b; opacity: 0.6; transition: opacity 0.2s; }
+    .del-btn:hover { opacity: 1; }
+    .empty-msg { text-align: center; color: var(--text-muted); font-size: 0.9rem; padding: 40px 0; }
+    .play-my-btn { padding: 13px; background: var(--green-dark); color: #fff; border: none; border-radius: 12px; font-family: 'Golos Text', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .play-my-btn:hover { background: var(--green-accent); }
+    .play-my-btn:disabled { opacity: 0.4; cursor: not-allowed; }
+
+    /* ===== QUIZ ===== */
+    #quiz { padding: 80px 40px; }
+    #quiz .inner { max-width: 700px; margin: 0 auto; }
+    .quiz-box { background: #fff; border: 2px solid var(--green-pale); border-radius: 24px; padding: 40px; text-align: center; }
+    .quiz-progress-wrap { display: flex; align-items: center; gap: 14px; margin-bottom: 28px; }
+    .quiz-progress-bar { flex: 1; height: 8px; background: var(--green-pale); border-radius: 10px; overflow: hidden; }
+    .quiz-progress-fill { height: 100%; background: linear-gradient(to right, var(--green-accent), var(--green-light)); border-radius: 10px; transition: width 0.4s; }
+    .quiz-num { font-size: 0.85rem; color: var(--text-muted); white-space: nowrap; }
+    .quiz-question { font-family: 'Unbounded', sans-serif; font-size: 1.5rem; font-weight: 900; color: var(--green-dark); margin-bottom: 8px; }
+    .quiz-task { font-size: 0.9rem; color: var(--text-muted); margin-bottom: 28px; }
+    .quiz-options { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 24px; }
+    .quiz-opt { padding: 14px 20px; border-radius: 14px; border: 2px solid var(--green-pale); background: var(--white); font-family: 'Golos Text', sans-serif; font-size: 0.95rem; font-weight: 500; cursor: pointer; transition: all 0.2s; text-align: center; color: var(--text-dark); }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--green-accent); background: #f0fdf6; }
+    .quiz-opt.correct { background: #d4f5e5; border-color: var(--green-accent); color: var(--green-dark); font-weight: 700; }
+    .quiz-opt.wrong { background: #fdecea; border-color: #e74c3c; color: #c0392b; }
+    .quiz-opt:disabled { cursor: default; }
+    .quiz-feedback { font-size: 0.95rem; font-weight: 600; min-height: 28px; margin-bottom: 16px; }
+    .quiz-feedback.ok { color: var(--green-accent); }
+    .quiz-feedback.bad { color: #e74c3c; }
+    .quiz-next-btn { padding: 13px 36px; background: var(--green-accent); color: #fff; border: none; border-radius: 50px; font-family: 'Golos Text', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; display: none; }
+    .quiz-next-btn:hover { background: var(--green-dark); }
+    .quiz-result { text-align: center; }
+    .quiz-result .big-score { font-family: 'Unbounded', sans-serif; font-size: 3.5rem; font-weight: 900; color: var(--green-accent); margin: 16px 0; }
+    .quiz-result p { color: var(--text-muted); font-size: 1rem; margin-bottom: 24px; }
+    .quiz-restart { padding: 13px 36px; background: var(--green-dark); color: #fff; border: none; border-radius: 50px; font-family: 'Golos Text', sans-serif; font-size: 0.95rem; font-weight: 600; cursor: pointer; transition: all 0.2s; }
+    .quiz-restart:hover { background: var(--green-accent); }
+
+    /* ===== SCROLL ANIM ===== */
+    .reveal { opacity: 0; transform: translateY(30px); transition: opacity 0.6s ease, transform 0.6s ease; }
+    .reveal.visible { opacity: 1; transform: none; }
+
+    @media (max-width: 600px) {
+      header { padding: 0 20px; }
+      nav { display: none; }
+      .flashcard-wrapper, .progress-bar { width: 300px; }
+      section { padding: 60px 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">Pala<span>bra</span></div>
+  <nav>
+    <a href="#features">Возможности</a>
+    <a href="#cards">Карточки</a>
+    <a href="#reviews">Отзывы</a>
+    <a href="#faq">FAQ</a>
+    <a href="#create">Создать карточки</a>
+    <a href="#quiz">Тест</a>
+    <a href="#register">Регистрация</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-content">
+    <h1>Учи слова,<br/>которые <span>остаются</span></h1>
+    <p>Palabra — удобный и современный сайт, который помогает легко и эффективно запоминать иностранные слова, фразы и выражения. Вместо скучной зубрёжки — система карточек и интерактивные режимы обучения.</p>
+    <a href="#cards" class="btn">Попробовать карточки</a>
+    <a href="#register" class="btn btn-outline">Регистрация</a>
+  </div>
+</div>
+
+<!-- FEATURES -->
+<section id="features">
+  <div class="reveal">
+    <div class="section-title">Возможности платформы</div>
+    <p class="section-sub">Palabra помогает учить язык так, чтобы слова оставались в памяти. Платформа убирает хаос из обучения и превращает его в понятную систему небольших шагов, где всегда виден прогресс.</p>
+  </div>
+  <div class="features-grid">
+    <div class="feature-card reveal">
+      <div class="feature-icon">🃏</div>
+      <h3>Разнообразие карточек</h3>
+      <p>Карточки с переводом, картинками и примерами использования слов в контексте — учи так, как тебе удобно.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">✏️</div>
+      <h3>Интерактивные тесты</h3>
+      <p>Прохождение интерактивных тестов и упражнений помогает закрепить знания и улучшить понимание языка.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔁</div>
+      <h3>Повторение и закрепление</h3>
+      <p>Система повторения помогает запоминать слова и выражения, улучшая долговременную память.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">🔊</div>
+      <h3>Аудирование</h3>
+      <p>Слушай произношение слов и улучшай восприятие языка на слух — прямо в браузере.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📚</div>
+      <h3>Свои наборы</h3>
+      <p>Создавай собственные наборы карточек или используй готовые подборки по языкам и темам.</p>
+    </div>
+    <div class="feature-card reveal">
+      <div class="feature-icon">📈</div>
+      <h3>Отслеживание прогресса</h3>
+      <p>Видь свой прогресс на каждом шагу — Palabra превращает обучение в понятную систему результатов.</p>
+    </div>
+  </div>
+</section>
+
+<!-- FLASHCARDS -->
+<div id="cards">
+  <div class="inner">
+    <div class="reveal">
+      <div class="section-title">Карточки для изучения</div>
+      <p class="section-sub">Нажми на карточку, чтобы перевернуть и увидеть перевод. Листай вперёд и назад!</p>
+    </div>
+    <div class="lang-tabs">
+      <button class="lang-tab active" onclick="setLang('en', this)">🇬🇧 Английский</button>
+      <button class="lang-tab" onclick="setLang('es', this)">🇪🇸 Испанский</button>
+      <button class="lang-tab" onclick="setLang('fr', this)">🇫🇷 Французский</button>
+      <button class="lang-tab" onclick="setLang('zh', this)">🇨🇳 Китайский</button>
+    </div>
+    <div class="flashcard-area">
+      <div class="card-counter" id="counter">Карточка 1 из 6</div>
+      <div class="flashcard-wrapper" onclick="flipCard()">
+        <div class="flashcard" id="flashcard">
+          <div class="card-face card-front">
+            <div class="card-emoji" id="card-emoji">🍎</div>
+            <div class="card-word" id="card-word">Apple</div>
+            <div class="card-hint">Нажми, чтобы увидеть перевод</div>
+          </div>
+          <div class="card-face card-back">
+            <div class="card-translation" id="card-translation">Яблоко</div>
+            <div class="card-example" id="card-example">I eat an apple every day.</div>
+          </div>
+        </div>
+      </div>
+      <div class="progress-bar"><div class="progress-fill" id="progress" style="width:16.6%"></div></div>
+      <div class="card-controls">
+        <button class="card-btn" onclick="prevCard()" title="Назад">◀</button>
+        <button class="card-flip-btn" onclick="flipCard()">Перевернуть</button>
+        <button class="card-btn" onclick="nextCard()" title="Вперёд">▶</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section id="reviews">
+  <div class="reveal">
+    <div class="section-title">Отзывы пользователей</div>
+    <p class="section-sub">Что говорят те, кто уже учится с Palabra</p>
+  </div>
+  <div class="testimonials-grid">
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <p>Palabra — это именно то, что нужно для подготовки к экзамену по иностранному языку. Спасибо разработчикам за отличную платформу!</p>
+      <div class="testimonial-author"><strong>Елена Смирнова</strong><span>Пользователь, готовящийся к экзамену</span></div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <p>Palabra стал настоящим открытием для меня! Удобный интерфейс и разнообразные карточки помогли мне быстро запомнить новые слова.</p>
+      <div class="testimonial-author"><strong>Анна Петрова</strong><span>Начинающий пользователь</span></div>
+    </div>
+    <div class="testimonial reveal">
+      <div class="stars">★★★★★</div>
+      <p>Очень рад, что нашёл Palabra! Интерактивные тесты и упражнения делают процесс изучения языка увлекательным и эффективным.</p>
+      <div class="testimonial-author"><strong>Максим Иванов</strong><span>Пользователь среднего уровня</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- NEWS -->
+<section id="news">
+  <div class="reveal">
+    <div class="section-title">Новости и полезные статьи</div>
+    <p class="section-sub">Новости и полезные статьи о языках и изучении слов помогут вам расширить свои знания и улучшить навыки.</p>
+  </div>
+  <div class="news-grid">
+    <div class="news-card reveal">
+      <div class="news-img n1">📖</div>
+      <div class="news-body">
+        <h3>Как эффективно учить иностранные слова</h3>
+        <p>Узнайте о методах и техниках, которые помогут вам быстро запоминать новые слова и выражения.</p>
+      </div>
+    </div>
+    <div class="news-card reveal">
+      <div class="news-img n2">🌍</div>
+      <div class="news-body">
+        <h3>История языков: интересные факты и события</h3>
+        <p>Погрузитесь в историю языков и узнайте интересные факты, которые помогут лучше понять их структуру.</p>
+      </div>
+    </div>
+    <div class="news-card reveal">
+      <div class="news-img n3">🎤</div>
+      <div class="news-body">
+        <h3>Советы для улучшения произношения</h3>
+        <p>Получите советы и рекомендации, которые помогут вам улучшить произношение и сделать вашу речь более уверенной.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="reveal">
+    <div class="section-title">Часто задаваемые вопросы</div>
+    <p class="section-sub">Всё, что нужно знать о платформе</p>
+  </div>
+  <div class="reveal">
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Какие языки доступны на платформе?</div>
+      <div class="faq-a">На платформе Palabra доступны английский, испанский, французский и китайский языки. Мы постоянно расширяем список — скоро появятся немецкий, итальянский, японский и другие языки.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Как работают карточки на Palabra?</div>
+      <div class="faq-a">Карточки показывают слово на иностранном языке. Ты пытаешься вспомнить перевод, затем переворачиваешь карточку и видишь правильный ответ с примером использования. Система запоминает твой прогресс и чаще показывает сложные слова.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Можно ли создавать собственные наборы карточек?</div>
+      <div class="faq-a">Да! После регистрации ты сможешь создавать собственные наборы карточек, добавлять слова, переводы, примеры и даже картинки. Также можно использовать готовые подборки от других пользователей.</div>
+    </div>
+    <div class="faq-item">
+      <div class="faq-q" onclick="toggleFaq(this)">Как отслеживать прогресс в изучении языка?</div>
+      <div class="faq-a">В личном кабинете есть статистика: сколько слов изучено, как часто ты занимаешься, динамика запоминания. Система показывает, какие слова нужно повторить, а какие уже хорошо усвоены.</div>
+    </div>
+  </div>
+</section>
+
+<!-- CREATE YOUR OWN CARDS -->
+<div id="create">
+  <div class="inner">
+    <div class="reveal">
+      <div class="section-title">Создай свои карточки</div>
+      <p class="section-sub">Добавь свои слова и переводы — и сразу учи их в режиме карточек!</p>
+    </div>
+    <div class="create-layout reveal">
+      <!-- FORM -->
+      <div class="create-form">
+        <h3>➕ Новая карточка</h3>
+        <div class="create-row">
+          <input class="create-input" id="inp-word" placeholder="Слово (напр. Dog)" />
+          <input class="create-input" id="inp-trans" placeholder="Перевод (напр. Собака)" />
+        </div>
+        <input class="create-input" id="inp-ex" placeholder="Пример (необязательно)" />
+        <input class="create-input" id="inp-emoji" placeholder="Эмодзи (необязательно, напр. 🐶)" />
+        <button class="add-btn" onclick="addMyCard()">Добавить карточку</button>
+      </div>
+      <!-- LIST + PLAY -->
+      <div class="my-cards-panel">
+        <h3>📋 Мои карточки (<span id="my-count">0</span>)</h3>
+        <div class="my-cards-list" id="my-cards-list">
+          <div class="empty-msg">Пока пусто — добавь первое слово! 👆</div>
+        </div>
+        <button class="play-my-btn" id="play-my-btn" disabled onclick="playMyCards()">▶ Учить мои карточки</button>
+      </div>
+    </div>
+
+    <!-- MY FLASHCARD VIEWER (hidden until play) -->
+    <div id="my-card-viewer" style="display:none; margin-top:40px;">
+      <div class="flashcard-area">
+        <div class="card-counter" id="my-counter">Карточка 1 из 1</div>
+        <div class="flashcard-wrapper" onclick="flipMyCard()">
+          <div class="flashcard" id="my-flashcard">
+            <div class="card-face card-front">
+              <div class="card-emoji" id="my-card-emoji">🃏</div>
+              <div class="card-word" id="my-card-word">Слово</div>
+              <div class="card-hint">Нажми, чтобы увидеть перевод</div>
+            </div>
+            <div class="card-face card-back">
+              <div class="card-translation" id="my-card-trans">Перевод</div>
+              <div class="card-example" id="my-card-ex"></div>
+            </div>
+          </div>
+        </div>
+        <div class="progress-bar"><div class="progress-fill" id="my-progress" style="width:0%"></div></div>
+        <div class="card-controls">
+          <button class="card-btn" onclick="prevMyCard()">◀</button>
+          <button class="card-flip-btn" onclick="flipMyCard()">Перевернуть</button>
+          <button class="card-btn" onclick="nextMyCard()">▶</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- QUIZ -->
+<div id="quiz">
+  <div class="inner">
+    <div class="reveal">
+      <div class="section-title">Тест по английскому</div>
+      <p class="section-sub">Проверь себя! Выбери правильный перевод слова.</p>
+    </div>
+    <div class="quiz-box reveal" id="quiz-box">
+      <div id="quiz-game">
+        <div class="quiz-progress-wrap">
+          <div class="quiz-progress-bar"><div class="quiz-progress-fill" id="qprogress" style="width:0%"></div></div>
+          <div class="quiz-num" id="qnum">1 / 10</div>
+        </div>
+        <div class="quiz-question" id="qword">—</div>
+        <div class="quiz-task">Выбери правильный перевод на русский</div>
+        <div class="quiz-options" id="qoptions"></div>
+        <div class="quiz-feedback" id="qfeedback"></div>
+        <button class="quiz-next-btn" id="qnext" onclick="quizNext()">Следующий вопрос →</button>
+      </div>
+      <div id="quiz-result" style="display:none" class="quiz-result">
+        <div style="font-size:2rem">🎉</div>
+        <div class="big-score" id="qscore">0/10</div>
+        <p id="qmsg">Отличная работа!</p>
+        <button class="quiz-restart" onclick="startQuiz()">Пройти ещё раз</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div class="register-section" id="register">
+  <div class="inner reveal">
+    <div class="section-title">Начните учиться прямо сейчас</div>
+    <p class="section-sub">Начните использовать Palabra и превратите изучение языка в увлекательное путешествие. Регистрируйтесь и начните учить иностранные слова уже сегодня!</p>
+    <div class="form-group"><input type="text" placeholder="Имя" /></div>
+    <div class="form-group"><input type="email" placeholder="Электронная почта" /></div>
+    <div class="form-group"><textarea placeholder="Комментарий (необязательно)"></textarea></div>
+    <button class="btn" onclick="alert('Спасибо за регистрацию! 🎉 Добро пожаловать в Palabra!')">Начать учиться</button>
+  </div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <strong>Palabra</strong>
+  <div class="footer-links">
+    <a href="mailto:info@palabra.com">info@palabra.com</a>
+    <a href="tel:88001424567">8 800 142-45-67</a>
+  </div>
+  <p>© 2025 Palabra — платформа для изучения иностранных слов</p>
+</footer>
+
+<script>
+  // ===== FLASHCARD DATA =====
+  const decks = {
+    en: [
+      { emoji:'🍎', word:'Apple',       trans:'Яблоко',     ex:'I eat an apple every day.' },
+      { emoji:'📚', word:'Book',        trans:'Книга',      ex:'She is reading a good book.' },
+      { emoji:'🌟', word:'Star',        trans:'Звезда',     ex:'The star shines bright at night.' },
+      { emoji:'🏠', word:'House',       trans:'Дом',        ex:'We live in a big house.' },
+      { emoji:'🐱', word:'Cat',         trans:'Кот',        ex:'The cat is sleeping on the sofa.' },
+      { emoji:'✈️', word:'Airplane',    trans:'Самолёт',    ex:'The airplane flies over the clouds.' },
+    ],
+    es: [
+      { emoji:'🌅', word:'Amanecer',   trans:'Рассвет',    ex:'El amanecer es muy bonito.' },
+      { emoji:'🎵', word:'Música',     trans:'Музыка',     ex:'Me encanta la música latina.' },
+      { emoji:'🌊', word:'Mar',        trans:'Море',       ex:'El mar está muy tranquilo hoy.' },
+      { emoji:'🍕', word:'Comida',     trans:'Еда',        ex:'La comida española es deliciosa.' },
+      { emoji:'👨‍👩‍👧', word:'Familia',  trans:'Семья',      ex:'Mi familia es muy unida.' },
+      { emoji:'🌺', word:'Flor',       trans:'Цветок',     ex:'La flor huele muy bien.' },
+    ],
+    fr: [
+      { emoji:'🥐', word:'Croissant',  trans:'Круассан',   ex:'Je mange un croissant le matin.' },
+      { emoji:'🗼', word:'Tour',       trans:'Башня',      ex:'La Tour Eiffel est magnifique.' },
+      { emoji:'❤️', word:'Amour',      trans:'Любовь',     ex:"L'amour est dans l'air." },
+      { emoji:'🎨', word:'Peinture',  trans:'Живопись',   ex:'Il aime la peinture moderne.' },
+      { emoji:'🍷', word:'Vin',        trans:'Вино',       ex:'Le vin français est célèbre.' },
+      { emoji:'🌙', word:'Lune',       trans:'Луна',       ex:'La lune brille dans le ciel.' },
+    ],
+    zh: [
+      { emoji:'🐉', word:'龙 (lóng)',  trans:'Дракон',     ex:'龙是中国的象征。(Дракон — символ Китая)' },
+      { emoji:'🍜', word:'面条 (miàntiáo)', trans:'Лапша', ex:'我喜欢吃面条。(Мне нравится лапша)' },
+      { emoji:'☀️', word:'太阳 (tàiyáng)', trans:'Солнце', ex:'太阳很大。(Солнце очень большое)' },
+      { emoji:'🏯', word:'城市 (chéngshì)', trans:'Город', ex:'北京是大城市。(Пекин — большой город)' },
+      { emoji:'📖', word:'书 (shū)',   trans:'Книга',      ex:'我在看书。(Я читаю книгу)' },
+      { emoji:'🌸', word:'花 (huā)',   trans:'Цветок',     ex:'这朵花很漂亮。(Этот цветок очень красивый)' },
+    ],
+  };
+
+  let currentLang = 'en';
+  let currentIdx = 0;
+  let isFlipped = false;
+
+  function setLang(lang, btn) {
+    currentLang = lang;
+    currentIdx = 0;
+    isFlipped = false;
+    document.getElementById('flashcard').classList.remove('flipped');
+    document.querySelectorAll('.lang-tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    renderCard();
+  }
+
+  function renderCard() {
+    const deck = decks[currentLang];
+    const card = deck[currentIdx];
+    document.getElementById('card-emoji').textContent = card.emoji;
+    document.getElementById('card-word').textContent = card.word;
+    document.getElementById('card-translation').textContent = card.trans;
+    document.getElementById('card-example').textContent = card.ex;
+    document.getElementById('counter').textContent = `Карточка ${currentIdx + 1} из ${deck.length}`;
+    document.getElementById('progress').style.width = `${((currentIdx + 1) / deck.length) * 100}%`;
+    isFlipped = false;
+    document.getElementById('flashcard').classList.remove('flipped');
+  }
+
+  function flipCard() {
+    isFlipped = !isFlipped;
+    document.getElementById('flashcard').classList.toggle('flipped', isFlipped);
+  }
+
+  function nextCard() {
+    const deck = decks[currentLang];
+    currentIdx = (currentIdx + 1) % deck.length;
+    renderCard();
+  }
+
+  function prevCard() {
+    const deck = decks[currentLang];
+    currentIdx = (currentIdx - 1 + deck.length) % deck.length;
+    renderCard();
+  }
+
+  // ===== MY CARDS =====
+  let myCards = [];
+  let myIdx = 0;
+  let myFlipped = false;
+
+  function addMyCard() {
+    const word = document.getElementById('inp-word').value.trim();
+    const trans = document.getElementById('inp-trans').value.trim();
+    const ex = document.getElementById('inp-ex').value.trim();
+    const emoji = document.getElementById('inp-emoji').value.trim() || '🃏';
+    if (!word || !trans) { alert('Заполни хотя бы слово и перевод!'); return; }
+    myCards.push({ word, trans, ex, emoji });
+    document.getElementById('inp-word').value = '';
+    document.getElementById('inp-trans').value = '';
+    document.getElementById('inp-ex').value = '';
+    document.getElementById('inp-emoji').value = '';
+    renderMyList();
+  }
+
+  function renderMyList() {
+    const list = document.getElementById('my-cards-list');
+    document.getElementById('my-count').textContent = myCards.length;
+    document.getElementById('play-my-btn').disabled = myCards.length === 0;
+    if (myCards.length === 0) {
+      list.innerHTML = '<div class="empty-msg">Пока пусто — добавь первое слово! 👆</div>';
+      return;
+    }
+    list.innerHTML = myCards.map((c, i) => `
+      <div class="my-card-item">
+        <div class="my-card-words">
+          <strong>${c.emoji} ${c.word}</strong>
+          <span>${c.trans}${c.ex ? ' · ' + c.ex : ''}</span>
+        </div>
+        <button class="del-btn" onclick="deleteMyCard(${i})">✕</button>
+      </div>
+    `).join('');
+  }
+
+  function deleteMyCard(i) {
+    myCards.splice(i, 1);
+    renderMyList();
+    if (myCards.length === 0) document.getElementById('my-card-viewer').style.display = 'none';
+    else renderMyCardView();
+  }
+
+  function playMyCards() {
+    if (myCards.length === 0) return;
+    myIdx = 0; myFlipped = false;
+    document.getElementById('my-card-viewer').style.display = 'block';
+    document.getElementById('my-card-viewer').scrollIntoView({ behavior: 'smooth', block: 'center' });
+    renderMyCardView();
+  }
+
+  function renderMyCardView() {
+    const c = myCards[myIdx];
+    document.getElementById('my-card-emoji').textContent = c.emoji;
+    document.getElementById('my-card-word').textContent = c.word;
+    document.getElementById('my-card-trans').textContent = c.trans;
+    document.getElementById('my-card-ex').textContent = c.ex || '';
+    document.getElementById('my-counter').textContent = `Карточка ${myIdx + 1} из ${myCards.length}`;
+    document.getElementById('my-progress').style.width = `${((myIdx + 1) / myCards.length) * 100}%`;
+    myFlipped = false;
+    document.getElementById('my-flashcard').classList.remove('flipped');
+  }
+
+  function flipMyCard() {
+    myFlipped = !myFlipped;
+    document.getElementById('my-flashcard').classList.toggle('flipped', myFlipped);
+  }
+
+  function nextMyCard() { myIdx = (myIdx + 1) % myCards.length; renderMyCardView(); }
+  function prevMyCard() { myIdx = (myIdx - 1 + myCards.length) % myCards.length; renderMyCardView(); }
+
+  // ===== QUIZ =====
+  const quizData = [
+    { word: 'Sun',       correct: 'Солнце',   wrong: ['Луна', 'Звезда', 'Облако'] },
+    { word: 'Water',     correct: 'Вода',      wrong: ['Огонь', 'Земля', 'Воздух'] },
+    { word: 'Friend',    correct: 'Друг',      wrong: ['Враг', 'Незнакомец', 'Сосед'] },
+    { word: 'Happy',     correct: 'Счастливый',wrong: ['Грустный', 'Злой', 'Усталый'] },
+    { word: 'Beautiful', correct: 'Красивый',  wrong: ['Уродливый', 'Страшный', 'Тихий'] },
+    { word: 'Run',       correct: 'Бежать',    wrong: ['Плыть', 'Лететь', 'Ползти'] },
+    { word: 'Night',     correct: 'Ночь',      wrong: ['День', 'Утро', 'Вечер'] },
+    { word: 'City',      correct: 'Город',     wrong: ['Деревня', 'Лес', 'Море'] },
+    { word: 'Love',      correct: 'Любовь',    wrong: ['Ненависть', 'Страх', 'Радость'] },
+    { word: 'Flower',    correct: 'Цветок',    wrong: ['Дерево', 'Трава', 'Куст'] },
+  ];
+
+  let qIdx = 0, qScore = 0, qAnswered = false;
+
+  function shuffle(arr) { return [...arr].sort(() => Math.random() - 0.5); }
+
+  function startQuiz() {
+    qIdx = 0; qScore = 0; qAnswered = false;
+    document.getElementById('quiz-game').style.display = 'block';
+    document.getElementById('quiz-result').style.display = 'none';
+    renderQuestion();
+  }
+
+  function renderQuestion() {
+    qAnswered = false;
+    const q = quizData[qIdx];
+    document.getElementById('qword').textContent = q.word;
+    document.getElementById('qnum').textContent = `${qIdx + 1} / ${quizData.length}`;
+    document.getElementById('qprogress').style.width = `${(qIdx / quizData.length) * 100}%`;
+    document.getElementById('qfeedback').textContent = '';
+    document.getElementById('qfeedback').className = 'quiz-feedback';
+    document.getElementById('qnext').style.display = 'none';
+
+    const options = shuffle([q.correct, ...q.wrong.slice(0, 3)]);
+    const cont = document.getElementById('qoptions');
+    cont.innerHTML = options.map(o => `
+      <button class="quiz-opt" onclick="quizAnswer(this, '${o.replace(/'/g, "\\'")}', '${q.correct.replace(/'/g, "\\'")}')">${o}</button>
+    `).join('');
+  }
+
+  function quizAnswer(btn, chosen, correct) {
+    if (qAnswered) return;
+    qAnswered = true;
+    const fb = document.getElementById('qfeedback');
+    document.querySelectorAll('.quiz-opt').forEach(b => b.disabled = true);
+    if (chosen === correct) {
+      btn.classList.add('correct');
+      fb.textContent = '✅ Правильно!';
+      fb.className = 'quiz-feedback ok';
+      qScore++;
+    } else {
+      btn.classList.add('wrong');
+      fb.textContent = `❌ Неверно. Правильный ответ: ${correct}`;
+      fb.className = 'quiz-feedback bad';
+      document.querySelectorAll('.quiz-opt').forEach(b => { if (b.textContent === correct) b.classList.add('correct'); });
+    }
+    const nextBtn = document.getElementById('qnext');
+    nextBtn.style.display = 'inline-block';
+    nextBtn.textContent = qIdx < quizData.length - 1 ? 'Следующий вопрос →' : 'Посмотреть результат';
+  }
+
+  function quizNext() {
+    qIdx++;
+    if (qIdx >= quizData.length) showResult();
+    else renderQuestion();
+  }
+
+  function showResult() {
+    document.getElementById('quiz-game').style.display = 'none';
+    document.getElementById('quiz-result').style.display = 'block';
+    document.getElementById('qscore').textContent = `${qScore}/${quizData.length}`;
+    const msgs = ['Продолжай стараться! 💪', 'Неплохо! Ещё немного практики 📖', 'Хороший результат! 👍', 'Отлично! Ты молодец! 🌟', 'Превосходно! Ты знаешь английский! 🏆'];
+    const idx = Math.min(Math.floor(qScore / 2), msgs.length - 1);
+    document.getElementById('qmsg').textContent = msgs[idx];
+    document.getElementById('qprogress').style.width = '100%';
+  }
+
+  startQuiz();
+
+  // ===== FAQ =====
+  function toggleFaq(el) {
+    el.parentElement.classList.toggle('open');
+  }
+
+  // ===== SCROLL REVEAL =====
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 80);
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
